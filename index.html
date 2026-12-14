@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:,">
+  <title>一坨大便 · MATTER</title>
+</head>
+<body>
+  <canvas id="scene" aria-label="三维大便展示场景，可拖动旋转、滚轮或双指缩放"></canvas>
+  <svg class="symbols" width="0" height="0" aria-hidden="true"><defs>
+    <symbol id="fly-mark" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="14" rx="2.6" ry="6" fill="currentColor"/>
+      <circle cx="12" cy="5.5" r="2.2" fill="currentColor"/>
+      <path d="M10 9C8 8 5 8 3 11s-2 7 .5 7S9 12 10 9Zm4 0c2-1 5-1 7 2s2 7-.5 7-5.5-6-6.5-9ZM10 8 7 6 6 3m8 5 3-2 1-3m-8 13-2 3v2m6-5 2 3v2"/>
+    </symbol>
+  </defs></svg>
+  <header>
+    <div class="wordmark">
+      <svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+        <path d="M1 12 18 3l17 9-17 9zM1 18l3.8-2L18 23l13.2-7 3.8 2-17 9zM1 24l3.8-2L18 29l13.2-7 3.8 2-17 9z"/>
+      </svg>MATTER
+    </div>
+    <nav>
+      <div class="modes glass" aria-label="渲染模式">
+        <button id="live" aria-pressed="true"><i></i>实时渲染</button>
+        <button id="trace" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 2 9.3 5.5v9L12 22l-9.3-5.5v-9L12 2Zm0 0v10L2.7 7.5M12 12l9.3-4.5M12 12v10m-9.3-5.5L12 12l9.3 4.5"/></svg>路径追踪</button>
+        <button id="drive" aria-label="苍蝇驾驶" aria-pressed="false"><svg viewBox="0 0 24 24"><use href="#fly-mark"/></svg>苍蝇驾驶</button>
+      </div>
+      <div class="pilot-actions pilot-only">
+        <button id="fly-reset" class="round glass" aria-label="重置位置" title="重置位置 (R)">
+          <svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 .7 6M4 4.7V10h5.3"/></svg>
+        </button>
+        <button id="fly-save" class="round glass" aria-label="驾驶视角截图" title="保存图片">
+          <svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 1-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
+        <button id="fly-exit" class="glass" aria-label="退出驾驶"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg>退出驾驶</button>
+      </div>
+      <button id="full" class="round glass" aria-label="全屏" data-tip="全屏">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+      </button>
+    </nav>
+    <span id="spp" role="status" hidden></span>
+  </header>
+  <section class="pilot-only" id="hud" aria-label="苍蝇驾驶">
+    <div class="telemetry">
+      <svg viewBox="0 0 24 24"><use href="#fly-mark"/></svg>
+      <strong id="fly-state" role="status">飞行中</strong>
+      <span>高度 <b id="altitude">0.0</b> cm</span>
+      <span>速度 <b id="speed">0.0</b> cm/s</span>
+    </div>
+    <div class="reticle"></div>
+    <div id="bearing" hidden><svg viewBox="0 0 24 24"><path d="m3 18 9-13 9 13-9-4z"/></svg>主体</div>
+    <div id="fly-stick"><b></b></div>
+    <div id="flight-keys">
+      <span class="desktop"><kbd>WASD</kbd>移动</span>
+      <span class="desktop" id="turn-guide">拖动转向 · 单击锁定鼠标</span>
+      <span class="desktop airborne"><kbd>空格</kbd>上升</span>
+      <span class="desktop airborne"><kbd>Q</kbd>下降</span>
+      <span class="desktop"><kbd>Shift</kbd>加速</span>
+      <button id="fly-up" class="touch" aria-label="上升"><svg viewBox="0 0 24 24"><path d="m5 11 7-7 7 7m-7-7v16"/></svg></button>
+      <button id="fly-down" class="touch" aria-label="下降"><svg viewBox="0 0 24 24"><path d="m5 13 7 7 7-7m-7 7V4"/></svg></button>
+      <button id="fly-land"><kbd class="desktop">F</kbd><span>着陆</span></button>
+    </div>
+  </section>
+  <footer>
+    <div class="caption">
+      <div class="overline"><b></b>FIG. 01</div>
+      <h1>一坨大便</h1>
+    </div>
+    <div id="dock" class="glass" role="toolbar" aria-label="场景操作">
+      <button id="play" aria-label="暂停动画" data-tip="暂停动画">
+        <svg viewBox="0 0 24 24" class="solid"><rect x="5.8" y="4" width="4.6" height="16" rx="1.1"/><rect x="13.6" y="4" width="4.6" height="16" rx="1.1"/></svg>
+      </button>
+      <button id="orbit" aria-pressed="false" aria-label="自动环绕" data-tip="自动环绕">
+        <svg viewBox="0 0 24 24"><path d="M9 4a8.5 8.5 0 0 1 11 6m-5 10a8.5 8.5 0 0 1-11-6m13-5 3 2 2-3M7 15l-3-2-2 3"/><circle cx="12" cy="12" r="2.6"/></svg>
+      </button>
+      <button id="home" aria-label="重置视角" data-tip="重置视角">
+        <svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 .7 6M4 4.7V10h5.3"/></svg>
+      </button>
+      <span class="divider"></span>
+      <button id="settings" aria-label="场景调节" data-tip="场景调节" aria-expanded="false" aria-controls="panel">
+        <svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+      </button>
+      <button id="camera" aria-label="保存图片" data-tip="保存图片">
+        <svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 1-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+    </div>
+    <div class="hints">
+      <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 9l-3 3 3 3m14-6 3 3-3 3M9 5l3-3 3 3M9 19l3 3 3-3"/></svg>拖动旋转
+      <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>滚轮缩放
+    </div>
+    <section id="panel" class="glass" hidden>
+      <div class="panelTitle">场景调节<button id="reset">恢复默认</button></div>
+      <label>顶部光源<input id="light" type="range" min="0" max="2" step=".05" value="1"><output></output></label>
+      <label>光束强度<input id="beam" type="range" min="0" max="2" step=".05" value="1"><output></output></label>
+      <label>臭气浓度<input id="gas" type="range" min="0" max="2" step=".05" value="1"><output></output></label>
+      <label>苍蝇数量<input id="bugs" type="range" min="0" max="6" step="1" value="6"><output></output></label>
+      <div class="switches">
+        <label>地面积水<input id="wet" type="checkbox" checked role="switch"></label>
+        <label>SSR 反射<input id="ssr" type="checkbox" checked role="switch"></label>
+      </div>
+    </section>
+  </footer>
+  <aside id="loader"><span>正在构建场景</span><div><b></b></div></aside>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+<!--
+three.js
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+three-mesh-bvh
+MIT License
+
+Copyright (c) 2018 Garrett Johnson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</html>

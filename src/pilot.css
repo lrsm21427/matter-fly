@@ -1,0 +1,104 @@
+.symbols { position: absolute; width: 0; height: 0 }
+#drive svg { color: var(--accent); width: 18px; height: 18px }
+body:not(.piloting) .pilot-only, .piloting :is(footer, .wordmark, .modes), #fly-stick, #flight-keys .touch { display: none }
+.piloting header { justify-content: flex-end }
+.piloting #scene { cursor: crosshair }
+.piloting #scene:active { cursor: grabbing }
+.pilot-actions { display: flex; gap: 10px; align-items: center }
+.pilot-actions button, .piloting #full { box-shadow: 0 2px 10px #371b0a0c }
+#fly-exit { padding: 0 18px; height: 46px; font-size: 13px }
+#fly-exit svg { width: 17px }
+#hud {
+  position: fixed; inset: 0; pointer-events: none; color: #fff;
+  --hud: rgba(25,24,21,.86); --orange: #ff8c48;
+}
+.telemetry, #flight-keys {
+  display: flex; align-items: center; position: absolute; background: var(--hud);
+  border: 1px solid #ffffff24; border-radius: 32px; backdrop-filter: blur(16px);
+  box-shadow: 0 5px 24px #26180a14; font-size: 13px; white-space: nowrap;
+}
+.telemetry {
+  top: max(3.95vh, 22px); left: var(--pad); gap: 10px;
+  height: 46px; padding: 0 20px 0 16px;
+}
+.telemetry svg { color: var(--orange); width: 22px; height: 22px }
+.telemetry strong { font-size: 14px }
+.telemetry span { font-size: 12px; color: #d2cfcb; padding-left: 14px; border-left: 1px solid #ffffff38 }
+.telemetry b { color: white; font: 600 14px Consolas, monospace; font-variant-numeric: tabular-nums; display:inline-block; text-align: right; min-width: 34px }
+.telemetry span + span b { min-width: 42px }
+#flight-keys {
+  left: 50%; transform: translateX(-50%); bottom: max(5.4vh, 32px);
+  padding: 8px 8px 8px 22px; gap: clamp(13px,1.55vw,28px);
+}
+#flight-keys > span, #fly-land { display: flex; align-items: center; gap: 7px }
+#turn-guide { font-size: 12px; color: #d7d5d4 }
+#flight-keys button, #fly-stick {
+  touch-action: none; pointer-events: auto; -webkit-touch-callout: none;
+}
+kbd { font: 600 12px/1.5 Consolas, 'Microsoft YaHei UI', monospace; padding: 2px 6px; background: #ffffff15; border: 1px solid #ffffff4a; border-radius: 5px }
+#fly-land { background: var(--accent); color: white; min-width: 94px; height: 40px; padding: 0 15px }
+#fly-land:hover { background: #d85c1d }
+#fly-land kbd { border-color: #ffffffaa }
+#hud.grounded .airborne, #hud.grounded #fly-down, #hud.grounded #fly-up { display: none }
+.reticle {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:18px; height:18px;
+  border:1.5px solid white; border-radius:50%; filter:drop-shadow(0 0 1px #000c);
+  display: grid; place-items: center;
+}
+.reticle::after { content:''; width:4px; height:4px; background: var(--orange); border-radius:50% }
+#hud.landing .reticle { outline: 2px solid var(--orange); outline-offset: 3px }
+#bearing {
+  position:absolute; top: 19%; left: 50%; transform:translateX(-50%);
+  padding: 5px 12px; border-radius: 24px; display: flex; align-items: center;
+  gap: 5px; font-size: 12px; color: #fff; background: var(--hud)
+}
+#bearing svg { width: 18px; height: 18px; fill: var(--orange); stroke: none }
+@media (max-width: 860px) {
+  #flight-keys { gap: 10px; padding-left: 14px; font-size: 12px }
+  #flight-keys #turn-guide { display:none }
+}
+@media (max-width: 680px) {
+  .piloting header, .telemetry { top: max(17px,env(safe-area-inset-top)) }
+  #fly-exit { height:39px; padding:0 12px; gap:5px; font-size:12px }
+  .pilot-actions { gap:6px }
+  .telemetry { height:39px; gap:7px; padding:0 12px }
+  .telemetry span { display: none }
+  .telemetry strong { font-size: 12px }
+  .telemetry svg { width: 18px; height:18px }
+  #hud #flight-keys { width: min(302px, 90vw); flex-wrap: wrap; justify-content:center; padding: 9px 11px; border-radius: 14px }
+  #flight-keys kbd { padding: 1px 3px; font-size:11px }
+  #fly-land { height:34px; min-width:72px; padding:0 9px }
+}
+@media (max-width: 535px) {
+  .wordmark { font-size:0; gap:0 }
+  .modes button { padding:0 8px }
+  #drive svg { width:15px; height:15px }
+}
+@media (max-width: 410px) {
+  .modes svg, .modes i, #drive svg { display: none }
+  .modes button { padding:0 7px }
+}
+@media (max-width: 361px) {
+  :root { --pad: 10px }
+  #fly-save { display:none }
+}
+@media (max-height: 620px) {
+  .piloting header, .telemetry { top:12px }
+  #flight-keys { bottom: 15px }
+}
+@media (pointer:coarse), (hover:none) {
+  #hud #flight-keys {
+    transform:none; left:auto; right:var(--pad); bottom:max(28px,env(safe-area-inset-bottom));
+    background:none; box-shadow:none; border:none; border-radius:0; backdrop-filter:none;
+    padding:0; gap:9px; display:grid; grid-template-columns:48px 48px; width:auto;
+  }
+  #hud #flight-keys .desktop { display:none }
+  #hud:not(.grounded) #flight-keys .touch { display:flex; width:48px; height:48px; border:1px solid #fff6; background:var(--hud) }
+  #fly-land { grid-column:1 / -1; height:46px; font-size:14px; box-shadow:0 2px 13px #32211224 }
+  #fly-stick {
+    position:absolute; bottom:max(26px,env(safe-area-inset-bottom)); left:var(--pad);
+    display:grid; place-items:center; width:118px; height:118px; border-radius:50%;
+    background:#2c241c38; border:1px solid #ffffffab; box-shadow:0 2px 12px #30271e20, inset 0 0 0 1px #30271e25;
+  }
+  #fly-stick b { width:46px; height:46px; border-radius:50%; background:var(--hud); border:2px solid #fffc; box-shadow:0 5px 16px #1c0d0333 }
+}

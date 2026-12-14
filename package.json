@@ -1,0 +1,20 @@
+{
+  "name": "matter-study",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base=./ && node tools/portable.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "bake": "node tools/bake.mjs",
+    "test": "node --test tools/scene.test.mjs tools/pilot.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "three-mesh-bvh": "0.9.3"
+  },
+  "devDependencies": {
+    "vite": "6.4.6"
+  }
+}
