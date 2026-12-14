@@ -1,8 +1,12 @@
-# MATTER · Housefly Simulator
+# MATTER · Housefly Simulator — Based on GPT6.3 ASTRA
 
 [中文](README.md) · [Download flight mode](https://github.com/lrsm21427/matter-fly/releases/latest/download/Matter-Fly.html) · [Download viewer](https://github.com/lrsm21427/matter-fly/releases/latest/download/Matter.html) · [Contribute](CONTRIBUTING.md)
 
 Explore a pile of poop from a housefly’s point of view. Skim the puddles, land on a ridge and climb the spiral to the tip. Switch to the Three.js viewer to orbit the scene or render a path-traced still.
+
+> **Project credit · Based on GPT6.3 ASTRA**
+>
+> Flight controls, collision detection and Three.js rendering all run locally in the browser. Once downloaded, the offline edition needs no internet connection, model installation or API key.
 
 ![First-person view with articulated fly legs, a landing reticle and flight instruments](Matter-Fly.png)
 

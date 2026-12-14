@@ -1,8 +1,12 @@
-# MATTER · 苍蝇驾驶模拟器
+# MATTER · 苍蝇驾驶模拟器｜基于 GPT6.3 ASTRA
 
 [English](README.en.md) · [下载驾驶版](https://github.com/lrsm21427/matter-fly/releases/latest/download/Matter-Fly.html) · [下载展示版](https://github.com/lrsm21427/matter-fly/releases/latest/download/Matter.html) · [参与贡献](CONTRIBUTING.md)
 
 从一只苍蝇的视角探索一坨大便。贴着水面飞行，降落在螺旋状的表面，沿着褶皱一路爬到顶端。也可以退出驾驶，环绕观察这组用 Three.js 搭建的微距场景。
+
+> **项目署名 · 基于 GPT6.3 ASTRA**
+>
+> 飞行控制、碰撞检测和 Three.js 渲染都在浏览器本地完成。下载离线版后，无需联网、安装模型或配置 API 密钥。
 
 **Fly, land and crawl in first person.** Explore a procedural Three.js scene from a housefly’s point of view, or switch to the interactive viewer for a path-traced still. [Read the English guide](README.en.md).
 
