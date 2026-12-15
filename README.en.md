@@ -86,4 +86,4 @@ The two Python scripts regenerate the model textures and the water map respectiv
 
 ## Contributions
 
-Everyone is welcome to [fork the repository](https://github.com/lrsm21427/matter-fly/fork), change the code, assets or documentation on a branch, and [open a pull request](https://github.com/lrsm21427/matter-fly/compare) against `main`. See the [contributing guide](CONTRIBUTING.md) for details or [file an issue](https://github.com/lrsm21427/matter-fly/issues/new) to report a problem.
+Everyone is welcome to [fork the repository](https://github.com/lrsm21427/matter-fly/fork), change the code, assets or documentation on a branch, and [open a pull request](https://github.com/lrsm21427/matter-fly/compare) against `master`. See the [contributing guide](CONTRIBUTING.md) for details or [file an issue](https://github.com/lrsm21427/matter-fly/issues/new) to report a problem.

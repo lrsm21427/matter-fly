@@ -86,4 +86,4 @@ npm run build
 
 ## 一起修改
 
-欢迎任何人 [Fork 仓库](https://github.com/lrsm21427/matter-fly/fork)，在自己的分支修改代码、贴图或文档，再向 `main` [提交 PR](https://github.com/lrsm21427/matter-fly/compare)。详见 [贡献指南](CONTRIBUTING.md)。发现问题也可以直接 [提交 Issue](https://github.com/lrsm21427/matter-fly/issues/new)。
+欢迎任何人 [Fork 仓库](https://github.com/lrsm21427/matter-fly/fork)，在自己的分支修改代码、贴图或文档，再向 `master` [提交 PR](https://github.com/lrsm21427/matter-fly/compare)。详见 [贡献指南](CONTRIBUTING.md)。发现问题也可以直接 [提交 Issue](https://github.com/lrsm21427/matter-fly/issues/new)。

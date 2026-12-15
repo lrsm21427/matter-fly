@@ -8,9 +8,9 @@ Everyone is welcome to contribute code, visual improvements, tests, or documenta
 
 [Fork 本仓库 / Fork this repository](https://github.com/lrsm21427/matter-fly/fork)
 
-将 `YOUR-USERNAME` 换成你的 GitHub 用户名，从自己 Fork 的 `main` 创建分支。推荐使用 Node.js 22。
+将 `YOUR-USERNAME` 换成你的 GitHub 用户名，从自己 Fork 的 `master` 创建分支。推荐使用 Node.js 22。
 
-Replace `YOUR-USERNAME` with your GitHub username and branch from `main` in your fork. We recommend Node.js 22.
+Replace `YOUR-USERNAME` with your GitHub username and branch from `master` in your fork. We recommend Node.js 22.
 
 ```sh
 git clone https://github.com/YOUR-USERNAME/matter-fly.git
@@ -55,6 +55,6 @@ git push -u origin HEAD
 - `feat:` 新功能 / feature · `fix:` 修复 / bug fix · `docs:` 文档 / documentation
 - `test:` 测试 / tests · `perf:` 性能 / performance · `refactor:` 重构 / refactoring
 
-在你的 Fork 中选择 **Compare & pull request**，目标设为 **`lrsm21427/matter-fly` 的 `main` 分支**。说明改动原因和验证结果，画面变化可附对比图。后续修改推送到同一分支即可更新 PR。
+在你的 Fork 中选择 **Compare & pull request**，目标设为 **`lrsm21427/matter-fly` 的 `master` 分支**。说明改动原因和验证结果，画面变化可附对比图。后续修改推送到同一分支即可更新 PR。
 
-Select **Compare & pull request** in your fork. Set the base repository to **`lrsm21427/matter-fly`** and the base branch to **`main`**. Explain why you made the change and how you checked it. For visual changes, include before and after screenshots if possible. Push follow-up changes to the same branch to update the PR.
+Select **Compare & pull request** in your fork. Set the base repository to **`lrsm21427/matter-fly`** and the base branch to **`master`**. Explain why you made the change and how you checked it. For visual changes, include before and after screenshots if possible. Push follow-up changes to the same branch to update the PR.
